@@ -31,7 +31,11 @@ jobs:
           ndk-version: r28
 
       - name: Build GDExtension
+        env:
+          ANDROID_NDK_ROOT: ${{ env.ANDROID_NDK_HOME }}
         run: |
+          echo "NDK: $ANDROID_NDK_ROOT"
+          find "$ANDROID_NDK_ROOT" -maxdepth 2 -type d | head -20
           scons platform=android target=template_debug arch=arm64
 
       - name: Upload library
