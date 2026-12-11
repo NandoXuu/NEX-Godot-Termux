@@ -28,7 +28,7 @@ jobs:
       - name: Setup Android NDK
         uses: nttld/setup-ndk@v1
         with:
-          ndk-version: r28
+          ndk-version: 28.1.13356709
 
       - name: Locate Android NDK
         shell: bash
