@@ -25,42 +25,32 @@ jobs:
           python -m pip install --upgrade pip
           pip install scons
 
-      - name: Setup Android NDK
-        uses: nttld/setup-ndk@v1
-        with:
-          ndk-version: 28.1.13356709
-
       - name: Locate Android NDK
         shell: bash
         run: |
-          echo "ANDROID_NDK_HOME=$ANDROID_NDK_HOME"
-          echo "ANDROID_NDK_LATEST_HOME=$ANDROID_NDK_LATEST_HOME"
+          SDK="/usr/local/lib/android/sdk"
+          NDK="$SDK/ndk/27.3.13750724"
 
-          NDK="${ANDROID_NDK_HOME:-${ANDROID_NDK_LATEST_HOME:-}}"
-
-          if [ -z "$NDK" ]; then
-            NDK=$(find "$ANDROID_HOME/ndk" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -1)
+          if [ ! -d "$NDK" ]; then
+            NDK=$(find "$SDK/ndk" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
           fi
 
-          if [ -z "$NDK" ]; then
-            NDK=$(find /usr/local/lib/android/sdk/ndk -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -1)
-          fi
-
-          if [ -z "$NDK" ]; then
-            echo "NDK não encontrado."
+          if [ -z "$NDK" ] || [ ! -f "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/clang" ]; then
+            echo "NDK não encontrado ou incompleto."
             exit 1
           fi
 
-          echo "NDK encontrado: $NDK"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
+          echo "NDK_VERSION=$(basename "$NDK")" >> "$GITHUB_ENV"
 
-          test -f "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/clang"
+          echo "NDK encontrado: $NDK"
 
       - name: Build GDExtension
         run: |
-          echo "Usando NDK: $ANDROID_NDK_ROOT"
-          scons platform=android target=template_debug arch=arm64
+          scons platform=android target=template_debug arch=arm64 \
+            ndk_version="$NDK_VERSION" \
+            ANDROID_HOME="$ANDROID_HOME"
 
       - name: Upload library
         uses: actions/upload-artifact@v4
