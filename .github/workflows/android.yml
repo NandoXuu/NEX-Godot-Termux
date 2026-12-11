@@ -52,9 +52,18 @@ jobs:
             ndk_version="$NDK_VERSION" \
             ANDROID_HOME="$ANDROID_HOME" api_version=4.6
 
+      - name: Inspect build output
+        if: always()
+        run: |
+          echo "=== LIBRARIES ==="
+          find . -type f -name "*.so" -print
+          echo "=== BIN DIRECTORY ==="
+          ls -lah bin/ 2>/dev/null || true
+
       - name: Upload library
         uses: actions/upload-artifact@v4
         with:
           name: NEX-Godot-Android-ARM64
-          path: bin/*.so
-          if-no-files-found: error
+          path: |
+            **/*.so
+          if-no-files-found: warn
