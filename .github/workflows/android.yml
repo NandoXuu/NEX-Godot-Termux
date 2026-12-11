@@ -66,4 +66,4 @@ jobs:
           name: NEX-Godot-Android-ARM64
           path: |
             **/*.so
-          if-no-files-found: warn
+          if-no-files-found: error
