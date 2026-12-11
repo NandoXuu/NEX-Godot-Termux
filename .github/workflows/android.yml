@@ -1,0 +1,44 @@
+name: NEX Godot Android ARM64
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install SCons
+        run: |
+          python -m pip install --upgrade pip
+          pip install scons
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28
+
+      - name: Build GDExtension
+        run: |
+          scons platform=android target=template_debug arch=arm64
+
+      - name: Upload library
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEX-Godot-Android-ARM64
+          path: |
+            bin/*.so
+            **/*.so
+          if-no-files-found: error

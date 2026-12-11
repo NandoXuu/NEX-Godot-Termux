@@ -1,0 +1,9 @@
+print<"Teste de sys">
+sys<command<"printf 'Comando externo executado\\n'">>
+print<"Limpando terminal em 1 segundo...">
+sys<command<"sleep 1">>
+sys<clear>
+print<"Terminal limpo.">
+print<"Encerrando NEX...">
+sys<shutdown>
+print<"Esta linha nao deve aparecer.">

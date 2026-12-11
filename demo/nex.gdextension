@@ -1,0 +1,8 @@
+[configuration]
+entry_symbol = "nex_godot_init"
+compatibility_minimum = "4.6"
+reloadable = true
+
+[libraries]
+# Biblioteca ARM64 compilada no Termux. Ajuste o caminho se mudar o nome do artefato.
+android.arm64 = "res://bin/libnex_godot.so"

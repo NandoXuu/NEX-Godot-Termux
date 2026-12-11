@@ -1,0 +1,11 @@
+print<"Digite uma conta simples (ex.: 1+1, 1 + 1, -2.5 * 3):">
+var1 : read<>
+partes : read<line<var1>: m<("^%s*(%-?%d+%.?%d*)%s*([+%-*/%%])%s*(%-?%d+%.?%d*)%s*$")>>
+if partes : no {
+    print<"Formato invalido.">
+}
+else {
+    print<"Numero 1:", partes#1>
+    print<"Operador:", partes#2>
+    print<"Numero 2:", partes#3>
+}

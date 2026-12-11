@@ -1,0 +1,4 @@
+nome : "Nandox"
+idade : 18
+print<"Ola", nome>
+print<"Idade:", idade>

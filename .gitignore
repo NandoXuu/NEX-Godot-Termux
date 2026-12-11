@@ -1,0 +1,4 @@
+.godot/
+.sconsign.dblite
+**/__pycache__/
+bin/*.so

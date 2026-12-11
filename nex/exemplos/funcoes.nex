@@ -1,0 +1,5 @@
+func_ somar<a, b>
+    return <a + b>
+end
+resultado : somar<20, 22>
+print<resultado>

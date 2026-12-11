@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="GDExtension" path="res://nex.gdextension" id="1_nex"]
+
+[node name="NEXDemo" type="Node"]
+
+[node name="NEXRunner" type="NEXRunner" parent="."]
+source_code = "print<\"NEX 0.2 executando dentro do Godot!\">\nval numero : 40 + 2\nprint<numero>"
+execute_on_ready = true

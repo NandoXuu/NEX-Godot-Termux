@@ -1,0 +1,3 @@
+lista : ["maca", "banana", "manga"]
+print<lista#>
+print<lista#2>
